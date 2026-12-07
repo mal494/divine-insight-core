@@ -13,7 +13,8 @@ There is no separate vendored Shop copy of Core data yet.
 
 Product copy for anything card-shaped - a printed deck, a single-card print, a
 guidebook - reads card names, numbers, suits and meanings from Core rather than
-retyping them. See CORE.md.
+retyping them. Schema rules are in the repository README. There is no `CORE.md`
+in this repo.
 
 ## Catalog
 

@@ -25,15 +25,31 @@ naming:
 "king-of-swords": "Swords14"
 ```
 
-All 78 slugs map to a unique file, verified against the dataset.
+`cards` has 78 slugs, and the basenames in this file are unique. The images are
+not stored in this repository.
+
+`scripts/validate_tarot_datasets.py` checks `cards` only. It requires 78
+kebab-case slug keys, a non-empty basename for each, and an exact slug-set
+match with every dataset under `data/`. It does not read `core_schema_version`
+(still `"1.5"` here), `sizes`, or `extras`, and it does not require the
+basenames to be unique.
 
 ## Using it
 
-Web expects `/public/cards/<slug>.webp`. The conversion step is: take `720px/<basename>.jpg`
-from the manifest, convert to WebP, write it out named by slug. That replaces the
-glyph placeholders the site currently renders for most cards.
+Web faces are already shipped in `divine-insight-web` as
+`public/cards/<slug>.webp`, one file per Core slug. `artUrlFor` points every
+generated deck id at `/cards/<id>.webp`, so a present file covers the glyph.
+The glyph (`symbol` in `scripts/deck-presentation.json`) is underneath the
+image and is what shows if that URL is missing or the image fails.
 
-Shop's printable deck and guidebook PDF should pull from `full/` instead.
+The back the site paints is `public/card-back/card-back.webp`
+(`/card-back/card-back.webp` in CSS). `public/cards/card-back.webp` and
+`public/cards/card-back-rare.webp` are not referenced by a component or by
+CSS. Manifest `extras` (`Cover`, `Cover_Rare`) are source basenames for those
+backs. They are not slug keys.
+
+A new face is still `720px/<basename>.jpg` from `cards[slug]`, converted to
+WebP and named with the slug. Shop print files should come from `full/`.
 
 ## Attribution
 

@@ -14,7 +14,9 @@ repo's versioned dataset files under `data/` (currently `v1.6.1`; see `CHANGELOG
 There is no separate vendored Academy copy of Core data yet.
 
 Card meanings, keywords, elements, astrology, tags, life domains and position
-text all come from Core. See CORE.md for the rules.
+text all come from Core. Schema rules and how a dataset release is cut are in the
+repository README. There is no `CORE.md` in this repo; that filename is what
+Web, Mobile, and Studio use for their own pin.
 
 ## Curriculum
 
