@@ -41,6 +41,28 @@ python3 -m http.server 4173
 
 Then open `http://localhost:4173/explorer/`.
 
+`explorer/app.js` fetches the hardcoded path `../data/tarot_data_v1.6.1.json`. It does not read a version file. Opening `explorer/index.html` as a local file fails that fetch, and the page asks you to serve it over http(s).
+
+Search waits 160 ms after typing. The query is a case-insensitive substring of the card name, arcana, suit, element, astrology, `short_description`, and both orientations' keywords and descriptions. Tags, life domains, and positional text are not searched.
+
+Filter chips are All, Major Arcana, Wands, Cups, Swords, and Pentacles. Sort is deck order (the order in the JSON) or A–Z by name. Reset clears the search, the filter, and the sort.
+
+Each tile shows the first three upright keywords. The detail dialog shows `short_description`, astrology, and the full upright and reversed keywords and descriptions. It does not show tags, life domains, elemental weight, or positional text. Previous and next walk the current filtered list. **Draw a random card** picks from that filtered list. `prefers-reduced-motion` stops the starfield animation.
+
+## Validating a change
+
+```bash
+python3 scripts/validate_tarot_datasets.py
+```
+
+Exit `0` prints the versions it checked. Exit `1` lists every problem. `.github/workflows/validate-datasets.yml` runs this on pull requests and on pushes to `main` with Python 3.12.
+
+The script requires `data/tarot_data_v1.4.json`, `v1.5`, `v1.6`, and `v1.6.1`. Each file must have `deck_metadata`, `taxonomy`, and `cards`, `total_cards` of 78, and a `schema_version` equal to the version in the filename. Any other `data/tarot_data_v*.json` is checked the same way. A missing expected version is an error.
+
+Each card needs `key`, `card_type`, `id`, `number`, `slug`, `name`, `arcana`, `suit`, `element`, `elemental_weight`, `astrology`, `tags`, `life_domains`, `meanings`, `positional_weights`, and `positional_text`. `short_description` is required and non-empty on 1.6 and 1.6.1 only. `id` must equal `key`. Slugs must be unique kebab-case and must match `art/manifest.json` `cards` exactly. Major cards are numbered 0–21 with a null suit and `card_type` `Major Arcana`. Minor cards are numbered 1–14 in Wands, Cups, Swords, or Pentacles; 1–10 are `Pip Card` and 11–14 are `Court Card`. Both orientations need at least one non-empty keyword and a non-empty description. The six positional keys must be present.
+
+The script does not require unique `key` or `id` values, does not range-check `elemental_weight` (any number passes), and does not require `tags` or `life_domains` to be non-empty. It reads `art/manifest.json` `cards` only.
+
 ## Schema
 
 Schema 1.6.1 is a data-only patch on 1.6: no card fields change. It swaps the Queen and
